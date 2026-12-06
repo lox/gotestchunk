@@ -16,6 +16,8 @@ builds:
         goarch: arm64
     tags:
       - release
+    ldflags:
+      - -s -w -X main.Version={{.Version}}
 
 universal_binaries:
   - replace: true

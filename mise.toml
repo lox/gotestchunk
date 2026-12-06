@@ -1,0 +1,30 @@
+# Same versions the repo pinned with hermit.
+[tools]
+go = "1.22.3"
+golangci-lint = "1.62.2"
+goreleaser = "2.4.8"
+gotestsum = "1.12.0"
+svu = "3"
+
+[tasks.test]
+description = "Run tests"
+run = "gotestsum -- -count=1 ./..."
+
+[tasks.lint]
+description = "Run golangci-lint"
+run = "golangci-lint run"
+
+[tasks.release]
+description = "Tag the next version and push it; Buildkite publishes the release"
+depends = ["test", "lint"]
+run = """
+NEXT=$(svu next)
+CURRENT=$(svu current)
+if [ "$NEXT" = "$CURRENT" ]; then
+  echo "No version bump detected (current: $CURRENT). Use conventional commits (feat:, fix:, etc.)."
+  exit 1
+fi
+echo "Releasing $CURRENT -> $NEXT"
+git tag "$NEXT"
+git push origin "$NEXT"
+"""
