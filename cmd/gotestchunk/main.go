@@ -10,8 +10,8 @@ import (
 	"github.com/rs/zerolog/log"
 )
 
-// Version is the current version of gotestchunk
-const Version = "1.0.0" // x-release-please-version
+// Version is set at release time by goreleaser.
+var Version = "dev"
 
 var cli struct {
 	Debug   bool `short:"d" help:"Enable debug logging"`
