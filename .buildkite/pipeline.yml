@@ -4,16 +4,15 @@ agents:
 steps:
   - label: ":go: Test and lint"
     key: check
-    # Go caches come from Buildkite Cache (.buildkite/cache.yml). The cluster's
-    # cache policy lets only main builds save, so branches can't poison them.
+    # Trial: the plugins restore and save their own caches with Buildkite Cache.
     plugins:
-      - setup-go#v0.1.1: ~
-      - mise#v1.1.6: ~
+      - https://github.com/buildkite-plugins/mise-buildkite-plugin.git#feat/buildkite-cache:
+          cache: true
+      - https://github.com/buildkite-plugins/setup-go-buildkite-plugin.git#buildkite-cache:
+          buildkite-cache: true
     command:
-      - buildkite-agent cache restore
       - mise run test
       - mise run lint
-      - buildkite-agent cache save
     timeout_in_minutes: 10
 
   # vX.Y.Z tag builds only (`mise run release` pushes the next one). Chinmina
