@@ -7,7 +7,7 @@ steps:
     # Trial: setup-go restores and saves its own caches with Buildkite Cache.
     # It runs first so it owns MISE_DATA_DIR and the Go toolchain cache.
     plugins:
-      - https://github.com/buildkite-plugins/setup-go-buildkite-plugin.git#buildkite-cache:
+      - https://github.com/buildkite-plugins/setup-go-buildkite-plugin.git#f91bc1082e89fc80281e625f419e43503634040a:
           buildkite-cache: true
       - mise#v1.1.6: ~
     command:
