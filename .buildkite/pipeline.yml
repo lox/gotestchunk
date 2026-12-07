@@ -4,12 +4,12 @@ agents:
 steps:
   - label: ":go: Test and lint"
     key: check
-    # Trial: the plugins restore and save their own caches with Buildkite Cache.
+    # Trial: setup-go restores and saves its own caches with Buildkite Cache.
+    # It runs first so it owns MISE_DATA_DIR and the Go toolchain cache.
     plugins:
-      - https://github.com/buildkite-plugins/mise-buildkite-plugin.git#feat/buildkite-cache:
-          cache: true
       - https://github.com/buildkite-plugins/setup-go-buildkite-plugin.git#buildkite-cache:
           buildkite-cache: true
+      - mise#v1.1.6: ~
     command:
       - mise run test
       - mise run lint
